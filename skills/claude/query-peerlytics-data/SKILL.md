@@ -63,7 +63,7 @@ The SDK (≥ 1.0) targets the Stripe-style v2 wire format (snake_case + Unix sec
 
 - **Timestamps may be Unix seconds.** `ApiKeyInfo.createdAt`, `ApiKeyInfo.lastUsedAt`, and `freeCreditsResetAt` are typed `number | string` — v2 servers emit Unix seconds (integer), the v1-compat path still emits ISO strings. Convert with `Number(value) * 1000` when you need a JS `Date`.
 
-- **`getTimeseries` returns `buckets: TimeseriesBucket[] | null`.** Single global series populates `buckets`; `groupBy` requests populate `series` instead. Always default with `data.buckets ?? []` before iterating.
+- **`getTimeseries`:** For a global series, iterate `data.buckets ?? []`. With `groupBy`, iterate `data.series ?? []`, then each group’s `buckets`. A missing bucket has no reported value; an explicit zero is a measurement.
 
 - **`getProtocolSummary` is overloaded.** Calling with no args returns the legacy `InvestorAnalyticsSummary` (`mtd`, `allTime`, ...). Pass `{ from, to, range, compare }` to get the windowed `{ window, summary, composition, comparison }` payload.
 

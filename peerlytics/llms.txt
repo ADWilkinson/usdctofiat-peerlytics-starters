@@ -23,7 +23,7 @@ The SDK targets the Stripe-style v2 wire format (snake_case fields, Unix-seconds
   - `/activity` → `{ events, count, hasMore, limit, offset, filters }` (iterate over `events`, not the top level)
   - `/market/summary` → `{ markets, count, hasMore, ... }`
 - Some timestamp fields (`ApiKeyInfo.createdAt`, `lastUsedAt`, `freeCreditsResetAt`) are now Unix seconds (integer) on v2; the TS type is `number | string` because the v1-compat path still emits ISO strings. Convert with `Number(value) * 1000` when you need a JS `Date`.
-- `getTimeseries(...)` returns `{ buckets: TimeseriesBucket[] | null, series: TimeseriesSeries[] | null, ... }` — `buckets` is populated when `groupBy` is unset, `series` when it's set. Default with `data.buckets ?? []` before iterating.
+- `getTimeseries(...)`: for an ungrouped request iterate `data.buckets ?? []`. For a `groupBy` request iterate `data.series ?? []`, then each group’s `buckets`. Missing buckets have no reported value.
 
 ## Moving off an older major
 

@@ -122,9 +122,9 @@ for (const [name, outcomes, exitCode] of [
     const rows = child.stdout.split("\n").filter((line) => /^(ok|FAIL)\t/.test(line));
     assert.deepEqual(rows.map((line) => line.split("\t")[2]), LIVE_DOC_URLS);
     if (exitCode === 0) {
-      assert.match(child.stdout, /reachability passed: 20 URLs returned 200/);
+      assert.match(child.stdout, /reachability passed: 21 URLs returned 200/);
     } else {
-      assert.match(child.stderr, /reachability failed: 1\/20 URLs did not return 200/);
+      assert.match(child.stderr, /reachability failed: 1\/21 URLs did not return 200/);
       assert.equal(rows.filter((line) => line.startsWith("FAIL\t")).length, 1);
     }
   });

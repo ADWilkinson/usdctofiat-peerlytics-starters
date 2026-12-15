@@ -1,5 +1,9 @@
 # Peerlytics & USDCtoFiat Starters
 
+> [!IMPORTANT]
+> USDCtoFiat and Peerlytics were retired on 14 December 2026. This repository is archived and no longer maintained, so don't start new work with it.
+> If you have an open USDCtoFiat deposit, you can still manage or withdraw it at [usdctofiat.xyz/deposits](https://usdctofiat.xyz/deposits/).
+
 Wallet-native USDC off-ramp starters with **@usdctofiat/offramp**, plus links to Galleon's public Peer protocol activity and receipt explorer.
 
 [![npm: @usdctofiat/offramp](https://img.shields.io/npm/v/@usdctofiat/offramp?label=%40usdctofiat%2Fofframp&color=6e4a0e)](https://www.npmjs.com/package/@usdctofiat/offramp)

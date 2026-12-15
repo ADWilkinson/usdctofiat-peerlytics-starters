@@ -29,6 +29,7 @@ export const DEAD_DOC_URLS = [
 export const LIVE_DOC_URLS = [
   "https://offramp-sdk.vercel.app",
   "https://usdctofiat.xyz",
+  "https://usdctofiat.xyz/deposits/",
   "https://usdctofiat.xyz/llms-full.txt",
   "https://usdctofiat.xyz/sell",
   "https://usdctofiat.xyz/usdc-to-fiat/",
